@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eslim Salon - The Art of Grooming</title>
+    <meta name="description" content="Craftsmanship, Heritage, and Style. Book Your Next Level Cut at Eslim Salon.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'charcoal': '#1a1a1a',
+                        'wood': '#8B4513',
+                        'gold': '#D4AF37',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom transitions */
+        .transition-smooth {
+            transition: all 0.3s ease-in-out;
+        }
+        
+        /* Full-screen mobile menu overlay */
+        .mobile-menu-overlay {
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-white font-inter">
+    
+    <!-- Fixed Sticky Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 bg-charcoal/95 backdrop-blur-sm border-b border-wood/20">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-bold text-gold">
+                ESLIM SALON
+            </div>
+            
+            <!-- Desktop Navigation (hidden on mobile) -->
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#home" class="hover:text-gold transition-smooth">Home</a></li>
+                <li><a href="#services" class="hover:text-gold transition-smooth">Services</a></li>
+                <li><a href="#team" class="hover:text-gold transition-smooth">Team</a></li>
+                <li><a href="#gallery" class="hover:text-gold transition-smooth">Gallery</a></li>
+                <li><a href="#contact" class="hover:text-gold transition-smooth">Contact</a></li>
+            </ul>
+            
+            <!-- Mobile Burger Menu Icon -->
+            <button id="mobile-menu-btn" class="md:hidden text-gold focus:outline-none" aria-label="Toggle menu">
+                <svg id="menu-icon" class="w-8 h-8 transition-smooth" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg id="close-icon" class="w-8 h-8 transition-smooth hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </nav>
+        
+        <!-- Full-Screen Mobile Menu -->
+        <div id="mobile-menu" class="hidden fixed inset-0 bg-charcoal/98 mobile-menu-overlay z-40 md:hidden">
+            <div class="flex flex-col items-center justify-center h-full space-y-8">
+                <a href="#home" class="text-3xl font-semibold hover:text-gold transition-smooth mobile-menu-link">Home</a>
+                <a href="#services" class="text-3xl font-semibold hover:text-gold transition-smooth mobile-menu-link">Services</a>
+                <a href="#team" class="text-3xl font-semibold hover:text-gold transition-smooth mobile-menu-link">Team</a>
+                <a href="#gallery" class="text-3xl font-semibold hover:text-gold transition-smooth mobile-menu-link">Gallery</a>
+                <a href="#contact" class="text-3xl font-semibold hover:text-gold transition-smooth mobile-menu-link">Contact</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" 
+                alt="Barber working" 
+                class="w-full h-full object-cover opacity-70 brightness-110"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/40 to-charcoal/60"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 text-white tracking-tight">
+                THE ART OF GROOMING
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 text-gray-300 font-light">
+                Craftsmanship, Heritage, and Style. Book Your Next Level Cut.
+            </p>
+            <a 
+                href="#booking" 
+                class="inline-block bg-gold text-charcoal px-8 py-4 rounded-lg font-bold text-lg shadow-lg hover:bg-gold/90 hover:shadow-xl hover:scale-105 transition-smooth transform"
+            >
+                BOOK NOW
+            </a>
+        </div>
+        
+        <!-- Social Media Icons (Right Side) -->
+        <div class="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-20 flex-col space-y-6">
+            <!-- TikTok -->
+            <a 
+                href="https://www.tiktok.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="w-12 h-12 bg-wood/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-blue-500/30 hover:bg-blue-500/20 hover:border-blue-500 hover:scale-110 transition-smooth group"
+                aria-label="Follow us on TikTok"
+            >
+                <svg class="w-6 h-6 text-blue-500 group-hover:text-white transition-smooth" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+            </a>
+            
+            <!-- Facebook -->
+            <a 
+                href="https://www.facebook.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="w-12 h-12 bg-wood/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-blue-500/30 hover:bg-blue-500/20 hover:border-blue-500 hover:scale-110 transition-smooth group"
+                aria-label="Follow us on Facebook"
+            >
+                <svg class="w-6 h-6 text-blue-500 group-hover:text-white transition-smooth" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.894v2.45h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </a>
+            
+            <!-- Instagram -->
+            <a 
+                href="https://www.instagram.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="w-12 h-12 bg-wood/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-blue-500/30 hover:bg-blue-500/20 hover:border-blue-500 hover:scale-110 transition-smooth group"
+                aria-label="Follow us on Instagram"
+            >
+                <svg class="w-6 h-6 text-blue-500 group-hover:text-white transition-smooth" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            
+            <!-- YouTube -->
+            <a 
+                href="https://www.youtube.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="w-12 h-12 bg-wood/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-blue-500/30 hover:bg-blue-500/20 hover:border-blue-500 hover:scale-110 transition-smooth group"
+                aria-label="Follow us on YouTube"
+            >
+                <svg class="w-6 h-6 text-blue-500 group-hover:text-white transition-smooth" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Services & Pricing Section -->
+    <section id="services" class="py-20 px-4 bg-charcoal">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-gold">
+                Services & Pricing
+            </h2>
+            
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <!-- Service Item -->
+                <div class="bg-wood/10 rounded-lg p-6 shadow-lg hover:shadow-xl hover:bg-wood/15 transition-smooth border border-wood/20">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-2 text-gold">The Signature Cut</h3>
+                            <p class="text-gray-300">Classic structure and modern precision.</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gold">$65</div>
+                    </div>
+                </div>
+                
+                <!-- Service Item -->
+                <div class="bg-wood/10 rounded-lg p-6 shadow-lg hover:shadow-xl hover:bg-wood/15 transition-smooth border border-wood/20">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-2 text-gold">Hot Towel Shave</h3>
+                            <p class="text-gray-300">Traditional straight razor experience.</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gold">$50</div>
+                    </div>
+                </div>
+                
+                <!-- Service Item -->
+                <div class="bg-wood/10 rounded-lg p-6 shadow-lg hover:shadow-xl hover:bg-wood/15 transition-smooth border border-wood/20">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-2 text-gold">Beard Sculpting</h3>
+                            <p class="text-gray-300">Trim, shape, and condition.</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gold">$35</div>
+                    </div>
+                </div>
+                
+                <!-- Service Item -->
+                <div class="bg-wood/10 rounded-lg p-6 shadow-lg hover:shadow-xl hover:bg-wood/15 transition-smooth border border-wood/20">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-2 text-gold">The Executive Combo</h3>
+                            <p class="text-gray-300">Signature Cut + Hot Towel Shave.</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gold">$110</div>
+                    </div>
+                </div>
+                
+                <!-- Service Item -->
+                <div class="bg-wood/10 rounded-lg p-6 shadow-lg hover:shadow-xl hover:bg-wood/15 transition-smooth border border-wood/20">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-2 text-gold">Hair Styling & Design</h3>
+                            <p class="text-gray-300">Custom styling and creative design work.</p>
+                        </div>
+                        <div class="text-2xl font-bold text-gold">$45</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Section -->
+    <section id="team" class="py-20 px-4 bg-gradient-to-b from-charcoal to-wood/5">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-gold">
+                The Barbers / Team
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Barber Card 1 -->
+                <div class="bg-wood/10 rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth border border-wood/20">
+                    <img 
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                        alt="Maximus" 
+                        class="w-full h-80 object-cover"
+                    >
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gold">Maximus</h3>
+                        <p class="text-gray-300">Master Stylist</p>
+                    </div>
+                </div>
+                
+                <!-- Barber Card 2 -->
+                <div class="bg-wood/10 rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth border border-wood/20">
+                    <img 
+                        src="https://images.unsplash.com/photo-1521119989659-a83eee488004?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                        alt="Mamadou" 
+                        class="w-full h-80 object-cover"
+                    >
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gold">Mamadou</h3>
+                        <p class="text-gray-300">Senior Barber</p>
+                    </div>
+                </div>
+                
+                <!-- Barber Card 3 -->
+                <div class="bg-wood/10 rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth border border-wood/20">
+                    <img 
+                        src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                        alt="Eslim" 
+                        class="w-full h-80 object-cover"
+                    >
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2 text-gold">Eslim</h3>
+                        <p class="text-gray-300">Classic Cut Specialist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 px-4 bg-charcoal">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-gold">
+                Gallery / Portfolio
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- Gallery Image 1 -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                        alt="Gallery 1" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 3 -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                        alt="Gallery 3" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 6 -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                        alt="Gallery 6" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 7 - Black barber cutting white man's hair -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                        alt="Barber cutting hair" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 8 - Making dreadlocks/rasta -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                        alt="Dreadlocks styling" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 9 - Barber cutting hair -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="WhatsApp Image 2025-11-08 at 22.37.52_f3965055.jpg" 
+                        alt="Barber cutting hair" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 10 - Barber styling -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="WhatsApp Image 2025-11-08 at 22.37.52_72c5f275.jpg" 
+                        alt="Barber styling hair" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 11 - Dreadlocks work -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="WhatsApp Image 2025-11-08 at 22.37.52_534c8032.jpg" 
+                        alt="Dreadlocks work" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 12 -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="WhatsApp Image 2025-11-08 at 22.54.23_6396539c.jpg" 
+                        alt="Gallery work" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 13 -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="WhatsApp Image 2025-11-08 at 22.54.23_7726dae4.jpg" 
+                        alt="Gallery work" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 14 -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="WhatsApp Image 2025-11-08 at 22.54.23_ce689dc8.jpg" 
+                        alt="Gallery work" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                
+                <!-- Gallery Image 15 -->
+                <div class="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-smooth">
+                    <img 
+                        src="WhatsApp Image 2025-11-08 at 22.54.23_f3410610.jpg" 
+                        alt="Gallery work" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact / Location & Hours Section -->
+    <section id="contact" class="py-20 px-4 bg-gradient-to-b from-wood/5 to-charcoal">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-gold">
+                Location & Hours
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Hours -->
+                <div class="bg-wood/10 rounded-lg p-8 shadow-lg border border-wood/20">
+                    <h3 class="text-3xl font-bold mb-6 text-gold">Hours</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="flex justify-between">
+                            <span class="font-semibold">Tuesday - Friday</span>
+                            <span>10 AM - 7 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-semibold">Saturday</span>
+                            <span>9 AM - 4 PM</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-semibold">Sunday - Monday</span>
+                            <span class="text-gold">Closed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Address -->
+                <div class="bg-wood/10 rounded-lg p-8 shadow-lg border border-wood/20">
+                    <h3 class="text-3xl font-bold mb-6 text-gold">Address</h3>
+                    <p class="text-gray-300 text-lg mb-6">
+                        CALLE LEON Y CASTILLO 359<br>
+                        Código 35006, LAS PALMAS G.C.
+                    </p>
+                    
+                    <!-- Map Placeholder -->
+                    <div class="bg-charcoal rounded-lg h-64 flex items-center justify-center border border-wood/30 shadow-inner">
+                        <div class="text-center text-gray-400">
+                            <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <p class="text-sm">CALLE LEON Y CASTILLO 359, Código 35006, LAS PALMAS G.C.</p>
+                            <p class="text-xs mt-2 opacity-75">Coordinates: 34.0522° N, 118.2437° W</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Booking Section (for CTA link) -->
+    <section id="booking" class="py-20 px-4 bg-charcoal">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 text-gold">
+                Book Your Appointment
+            </h2>
+            <p class="text-xl text-gray-300 mb-10">
+                Ready to experience the art of grooming? Contact us to schedule your appointment.
+            </p>
+            <div class="space-y-4">
+                <a 
+                    href="tel:+34663537476" 
+                    class="inline-block bg-gold text-charcoal px-8 py-4 rounded-lg font-bold text-lg shadow-lg hover:bg-gold/90 hover:shadow-xl hover:scale-105 transition-smooth transform mr-4"
+                >
+                    Call Us: +34 663537476
+                </a>
+                <a 
+                    href="mailto:eslimjallow@gmail.com" 
+                    class="inline-block bg-wood/20 text-gold px-8 py-4 rounded-lg font-bold text-lg shadow-lg hover:bg-wood/30 hover:shadow-xl hover:scale-105 transition-smooth transform border border-gold/30"
+                >
+                    Email Us
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-charcoal border-t border-wood/20 py-8 px-4">
+        <div class="container mx-auto max-w-6xl text-center text-gray-400">
+            <p>&copy; 2024 Eslim Salon. All rights reserved.</p>
+            <p class="mt-2 text-sm">Craftsmanship, Heritage, and Style.</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
